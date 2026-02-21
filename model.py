@@ -1,15 +1,15 @@
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
 
 # Load dataset
 data = pd.read_csv("dataset.csv")
 
 # Separate features and target
-X = data[["Size"]]      # Feature
-y = data["Price"]       # Target
+X = data[["Size"]]
+y = data["Price"]
 
-# Create model
-model = LinearRegression()
+# Create Decision Tree model
+model = DecisionTreeRegressor()
 
 # Train model
 model.fit(X, y)
@@ -18,4 +18,4 @@ model.fit(X, y)
 new_data = pd.DataFrame({"Size": [1700]})
 predicted_price = model.predict(new_data)
 
-print("Predicted price for 1700 sq ft house:", predicted_price[0])
+print("Predicted price using Decision Tree:", predicted_price[0])
